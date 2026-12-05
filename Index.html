@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate Burger Haven</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="navbar">
+            <div class="logo" onclick="showSection('home')">
+                <span class="logo-icon"><img src="1796405607482.png" alt="Logo" width="38" height="38"></span>
+                <span class="logo-text">BURGER SHOP</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#home" id="nav-home" class="active" onclick="showSection('home'); return false;">Home</a>
+                <a href="#menu" id="nav-menu" onclick="showSection('menu'); return false;">Menu</a>
+                <a href="#about" id="nav-about" onclick="showSection('about'); return false;">About</a>
+                <a href="#shop" id="nav-shop" onclick="showSection('shop'); return false;">Shop</a>
+            </nav>
+        </header>
+
+        <div id="home-view" class="view-section active-view">
+            <main class="hero-section">
+                <div class="hero-content">
+                    <h1 id="hero-title">THE ULTIMATE<br>BURGER HAVEN</h1>
+                    <p id="hero-desc">Welcome to our Burger Paradise, where every bite is a journey into flavor perfection! Indulge in a symphony of premium ingredients, expertly crafted patties, and mouthwatering sauces.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" id="hero-order-btn" onclick="openOrderModal('The Ultimate Burger Haven', 56)">Order Now</button>
+                        <button class="btn-secondary" onclick="showSection('menu')">View Menu</button>
+                    </div>
+                </div>
+
+                <div class="hero-image-container">
+                    <div class="glow-backdrop"></div>
+                    <img src="1796405450923.png" alt="Burger" id="main-hero-img" class="floating-burger">
+                </div>
+            </main>
+
+            <div class="thumbnails">
+                <div class="thumb-card active" data-index="0"><img src="1796405450923.png" alt="Burger"></div>
+                <div class="thumb-card" data-index="1"><img src="1796408001898.png" alt="Burger"></div>
+                <div class="thumb-card" data-index="2"><img src="1796408032790.png" alt="Burger"></div>
+                <div class="thumb-card" data-index="3"><img src="1796408057875.png" alt="Burger"></div>
+                <div class="thumb-card" data-index="4"><img src="1796408463252.png" alt="Burger"></div>
+            </div>
+        </div>
+
+        <div id="menu-view" class="view-section">
+            <div class="menu-grid">
+                <div class="menu-item" onclick="selectMenuCard(this, 'Spicy Crispy Chicken King', 319)">
+                    <div class="menu-img-box">
+                        <img src="1796408032790.png" alt="Spicy Crispy Chicken King">
+                    </div>
+                    <h3>SPICY CRISPY CHICKEN KING</h3>
+                    <span class="price">₹319</span>
+                    <button class="menu-order-btn" onclick="event.stopPropagation(); openOrderModal('Spicy Crispy Chicken King', 319)">Order Now</button>
+                </div>
+
+                <div class="menu-item" onclick="selectMenuCard(this, 'Double Cheez Blast Burger', 299)">
+                    <div class="menu-img-box">
+                        <img src="1796408001898.png" alt="Double Cheez Blast Burger">
+                    </div>
+                    <h3>DOUBLE CHEEZ BLAST BURGER</h3>
+                    <span class="price">₹299</span>
+                    <button class="menu-order-btn" onclick="event.stopPropagation(); openOrderModal('Double Cheez Blast Burger', 299)">Order Now</button>
+                </div>
+
+                <div class="menu-item" onclick="selectMenuCard(this, 'The Ultimate Burger Haven', 56)">
+                    <div class="menu-img-box">
+                        <img src="1796405450923.png" alt="The Ultimate Burger Haven">
+                    </div>
+                    <h3>THE ULTIMATE BURGER HAVEN</h3>
+                    <span class="price">₹56</span>
+                    <button class="menu-order-btn" onclick="event.stopPropagation(); openOrderModal('The Ultimate Burger Haven', 56)">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="about-view" class="view-section">
+            <div class="info-card">
+                <h2>CRAFTED FOR BURGER LOVERS</h2>
+                <p>Every patty is flame-grilled to perfection using fresh, locally sourced ingredients and signature house sauces. Built to deliver bold flavor in every single bite.</p>
+                <button class="btn-primary" onclick="showSection('menu')">Explore Menu</button>
+            </div>
+        </div>
+
+        <div id="shop-view" class="view-section">
+            <div class="info-card">
+                <h2>SIGNATURE COMBOS & SAUCES</h2>
+                <p>Upgrade your meal with our secret smoky burger sauces, crispy loaded fries, and chilled craft beverages.</p>
+                <button class="btn-primary" onclick="openOrderModal('Signature Burger Combo', 399)">Order Combo - ₹399</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="order-modal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeOrderModal()">&times;</button>
+            
+            <div class="order-summary">
+                <span class="order-badge">EXPRESS CHECKOUT</span>
+                <h3 id="modal-item-name">The Ultimate Burger Haven</h3>
+                <p id="modal-item-price">₹56</p>
+            </div>
+
+            <div class="step-indicator">
+                <span class="step-dot active" id="dot-1">1</span>
+                <div class="step-line"></div>
+                <span class="step-dot" id="dot-2">2</span>
+                <div class="step-line"></div>
+                <span class="step-dot" id="dot-3">3</span>
+            </div>
+
+            <div id="step-phone" class="order-step active-step">
+                <label for="phone-input">Enter Mobile Number</label>
+                <div class="input-group">
+                    <span class="country-code">+91</span>
+                    <input type="tel" id="phone-input" maxlength="10" placeholder="0000000000">
+                </div>
+                <p class="error-msg" id="phone-error"></p>
+                <button class="btn-primary full-width" onclick="sendOTP()">Send OTP</button>
+            </div>
+
+            <div id="step-otp" class="order-step">
+                <label>Verify 4-Digit OTP</label>
+                <p class="sub-label">Code sent to +91 <span id="display-phone">0000000000</span></p>
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" class="otp-box" oninput="moveNext(this, 0)">
+                    <input type="text" maxlength="1" class="otp-box" oninput="moveNext(this, 1)">
+                    <input type="text" maxlength="1" class="otp-box" oninput="moveNext(this, 2)">
+                    <input type="text" maxlength="1" class="otp-box" oninput="moveNext(this, 3)">
+                </div>
+                <p class="error-msg" id="otp-error"></p>
+                <button class="btn-primary full-width" onclick="verifyOTP()">Verify & Continue</button>
+                <button class="link-btn" onclick="resetToPhone()">Change Number</button>
+            </div>
+
+            <div id="step-location" class="order-step">
+                <label for="location-input">Delivery Location</label>
+                <button type="button" class="gps-btn" onclick="detectLocation()">📍 Use Current GPS Location</button>
+                <textarea id="location-input" rows="3" placeholder="House No, Street, Landmark, City..."></textarea>
+                <p class="error-msg" id="location-error"></p>
+                <button class="btn-primary full-width" onclick="confirmOrder()">Confirm Order</button>
+            </div>
+
+            <div id="step-success" class="order-step success-view">
+                <div class="check-circle">✓</div>
+                <h3>Order Placed Successfully!</h3>
+                <p id="success-details"></p>
+                <button class="btn-primary full-width" onclick="closeOrderModal()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
